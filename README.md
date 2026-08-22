@@ -47,6 +47,36 @@ The app uses Riverpod exclusively for state management:
 flutter test
 ```
 
+## Screenshots
+
+### Main catalog
+
+![Main catalog](images/catalogue_principal.png)
+
+### Main navigation pages
+
+![Main application pages](images/principal_pages.png)
+
+### Search, filtering, and sorting
+
+![Search and filtering](images/recherche_filtrage.png)
+
+### Product details
+
+![Product details](images/detail_produit.png)
+
+### Favorites
+
+![Favorites](images/favoris.png)
+
+### Shopping cart
+
+![Shopping cart](images/panier.png)
+
+### User profile
+
+![User profile](images/profile.png)
+
 ## Certification checklist
 
 - Product catalog with list, search, category filter, sort, and detail view.
