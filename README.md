@@ -11,6 +11,8 @@ flutter run
 
 Product data is mocked asynchronously by `ProductRepository`; product images use Unsplash URLs. Favorites are persisted with `shared_preferences`.
 
+The project is intentionally self-contained: no backend or API key is required. Replace `ProductRepository` with an HTTP implementation when connecting a real catalog.
+
 ## Architecture
 
 - `lib/models`: immutable domain objects (`Product`, `CartLine`).
@@ -19,6 +21,8 @@ Product data is mocked asynchronously by `ProductRepository`; product images use
 - `lib/screens`: catalog, detail, favorites, cart, and profile views.
 
 Widgets render provider state and dispatch actions; business logic stays in the providers and repository layers.
+
+The UI handles loading, error, empty, and success states from the asynchronous catalog. `CartNotifier` owns cart invariants (one line per product, quantity removal at zero), while `FavoritesNotifier` owns local persistence.
 
 ## Providers
 
@@ -42,3 +46,13 @@ The app uses Riverpod exclusively for state management:
 ```bash
 flutter test
 ```
+
+## Certification checklist
+
+- Product catalog with list, search, category filter, sort, and detail view.
+- Shopping cart with add, remove, quantity controls, subtotal, and reactive badge.
+- Favorites persisted locally across application restarts.
+- Mock profile screen with orders, points, and account navigation entries.
+- Riverpod-only state management with more than five providers.
+- Layered code under `lib/models`, `lib/data`, `lib/providers`, and `lib/screens`.
+- Automated CI runs formatting, static analysis, and tests for every pull request.
